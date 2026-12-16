@@ -14,26 +14,38 @@ all('[data-mail]').forEach(link => { link.href = 'mailto:' + config.email; link.
 all('[data-link]').forEach(link => { link.href = config.links[link.dataset.link]; });
 const head = one('.head');
 const menu = one('.menu');
-for (const [key,title] of [['contact','Contact']]) {
-  const link = document.createElement('a');
-  link.textContent = title;
-  link.href = config.links[key];
-  link.className = 'mobilelink';
-  head.querySelector('nav').append(link);
+const navigation = one('#main-navigation');
+const mobileNavigation = matchMedia('(max-width:1024px)');
+let menuScrollY = 0;
+function syncNavigation() {
+  navigation.inert = mobileNavigation.matches && !head.classList.contains('open');
 }
-function toggleMenu(open) {
+function toggleMenu(open, {restoreFocus = true} = {}) {
+  open = Boolean(open && mobileNavigation.matches);
   const wasOpen = head.classList.contains('open');
-  head.classList.toggle('open',open);
-  for (const node of all('body > main,body > footer,.cookie')) node.inert = open;
-  if (open) menu.focus({preventScroll:true});
-  if (wasOpen && !open) {
-    showServices(false);
-    menu.focus({preventScroll:true});
+  if (open === wasOpen) {syncNavigation();return;}
+  if (open) {
+    menuScrollY = window.scrollY;
+    document.body.style.setProperty('--menu-scroll',`-${menuScrollY}px`);
   }
+  head.classList.toggle('open',open);
   document.body.classList.toggle('menu-open',open);
+  for (const node of all('body > main,body > footer,.cookie')) node.inert = open;
+  syncNavigation();
+  if (!open) {
+    showServices(false);
+    document.body.style.removeProperty('--menu-scroll');
+    const root = document.documentElement;
+    const scrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0,menuScrollY);
+    root.style.scrollBehavior = scrollBehavior;
+  }
+  if (open || restoreFocus) menu.focus({preventScroll:true});
   menu.setAttribute('aria-expanded',String(open));
   menu.setAttribute('aria-label',open ? 'Close navigation' : 'Open navigation');
 }
+syncNavigation();
 menu.onclick = () => toggleMenu(!head.classList.contains('open'));
 const servicesMenu = one('.service-menu');
 const serviceTrigger = one('.service-trigger');
@@ -60,16 +72,24 @@ document.addEventListener('pointerdown',event => {
   if(!servicesMenu.contains(event.target)) showServices(false);
 });
 document.addEventListener('keydown',e => {
+  if (e.key === 'Tab' && mobileNavigation.matches && head.classList.contains('open')) {
+    const items = [...head.querySelectorAll('a[href],button:not([disabled])')].filter(node =>
+      !node.closest('[inert]') && node.getClientRects().length && getComputedStyle(node).visibility !== 'hidden'
+    );
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {e.preventDefault();last.focus();}
+    else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first.focus();}
+  }
   if(e.key !== 'Escape') return;
   if(servicesMenu.classList.contains('expanded')) {showServices(false);serviceTrigger.focus();}
   else if(head.classList.contains('open')) {toggleMenu(false);menu.focus();}
 });
-matchMedia('(max-width:1024px)').addEventListener('change',() => toggleMenu(false));
+mobileNavigation.addEventListener('change',() => {toggleMenu(false);syncNavigation();});
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 document.addEventListener('click',event => {
   const link = event.target.closest('a[href]');
   if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target) return;
-  toggleMenu(false);
+  toggleMenu(false,{restoreFocus:false});
   const url = new URL(link.href);
   if(url.origin !== location.origin || !/\.html$/.test(url.pathname) || reduced.matches || url.pathname === location.pathname) return;
   event.preventDefault();
