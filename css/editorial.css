@@ -212,3 +212,91 @@ body.menu-open .headcta{visibility:hidden}
   .night>.filters{gap:6px;padding-top:14px}
   .night .filters a{font-size:10px;padding:8px 10px}
 }
+
+/* Studio palette: preserve the original layout, typography and 3D icons. */
+#studio.staff{
+  background:#e8f0fe;
+  color:#202124;
+  box-shadow:inset 0 -6px #cbdcf5,0 7px 16px -10px #52678240;
+}
+#studio .crew-back{background:#e8f0fe}
+#studio .crew-back img{object-fit:cover;object-position:58% 20%}
+#studio>div:first-child,#studio .slider{
+  background:#ffffffed;
+  border-color:#d6e2f2;
+  box-shadow:0 4px 0 #c6d6ed;
+  color:#202124;
+}
+#studio .slider{background:#fff}
+#studio h2{color:#4285f4}
+#studio p{color:#3c4043}
+#studio .controls button{
+  background:#e8f0fe;
+  color:#1a73e8;
+  border-color:#94b6e8;
+  box-shadow:1px 3px #a4bfe5;
+}
+#studio .controls button:last-child{
+  background:#4285f4;
+  color:#fff;
+  border-color:#1a73e8;
+  box-shadow:1px 3px #245eae;
+}
+#studio .controls button:hover{background:#d2e3fc;color:#174ea6}
+#studio .controls button:last-child:hover{background:#1a73e8;color:#fff}
+
+/* Compact search preview, with a clear strip for the decorative objects. */
+#preview.demo.google-ads{
+  gap:clamp(20px,2.4vw,36px);
+  padding:clamp(22px,2.2vw,32px);
+}
+#preview.google-ads>div:not(.demo-atoms){padding-right:clamp(72px,7vw,104px)}
+#preview.google-ads article{
+  height:clamp(230px,20vw,290px);
+  padding:clamp(16px,1.8vw,24px);
+  gap:8px;
+}
+#preview.google-ads .demo-obj.first{
+  top:20px;
+  left:auto;
+  right:calc(50% + 10px);
+  width:clamp(56px,5.4vw,80px);
+  height:clamp(56px,5.4vw,80px);
+}
+#preview.google-ads .demo-obj.second{
+  top:auto;
+  bottom:20px;
+  left:auto;
+  right:calc(50% + 20px);
+  width:clamp(40px,4vw,58px);
+  height:clamp(40px,4vw,58px);
+}
+#preview.google-ads .demo-obj.analytics{
+  top:50%;
+  left:auto;
+  right:calc(50% + 24px);
+  width:clamp(40px,4vw,58px);
+  height:clamp(40px,4vw,58px);
+  translate:0 -50%;
+  rotate:8deg;
+  animation-delay:-1s;
+}
+#preview.google-ads .demo-obj.ads,#preview.google-ads .demo-obj.location{
+  top:14px;
+  width:34px;
+  height:34px;
+}
+#preview.google-ads .demo-obj.ads{left:30px;rotate:-12deg;animation-delay:-2.5s}
+#preview.google-ads .demo-obj.location{left:88px;rotate:9deg;animation-delay:-1.5s}
+@media(max-width:1100px){
+  #preview.google-ads .demo-obj.ads,#preview.google-ads .demo-obj.location{display:none}
+}
+@media(max-width:760px){
+  #preview.demo.google-ads{grid-template-columns:1fr;gap:20px;padding:22px}
+  #preview.google-ads>div:not(.demo-atoms){padding-right:72px}
+  #preview.google-ads article{height:230px}
+  #preview.google-ads .demo-obj.first{top:18px;right:22px;width:44px;height:44px}
+  #preview.google-ads .demo-obj.second{top:80px;right:28px;bottom:auto;width:32px;height:32px}
+  #preview.google-ads .demo-obj.analytics{top:128px;right:28px;width:32px;height:32px;translate:none}
+  #preview.google-ads .switches button{min-height:36px;padding:7px 11px;font-size:14px}
+}
