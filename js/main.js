@@ -191,7 +191,6 @@ if (hero) {
   function schedule() {
     clearTimeout(interval);
     const token = ++generation;
-    pause.textContent = paused ? '▷' : 'Ⅱ';
     pause.setAttribute('aria-label',paused ? 'Play hero slideshow' : 'Pause hero slideshow');
     pause.setAttribute('aria-pressed',String(paused));
     if (paused || !onScreen || document.hidden) return;

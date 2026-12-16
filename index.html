@@ -7,10 +7,10 @@
     <link rel="preload" as="font" type="font/woff" href="fonts/anton.woff" crossorigin>
     <title>Main</title>
     <link rel="icon" href="img/favicon.svg?v=3">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/editorial.css?v=studio-colors-2">
+    <link rel="stylesheet" href="css/style.css?v=svg-ui-1">
+    <link rel="stylesheet" href="css/editorial.css?v=responsive-explore-2">
     <script defer src="config/config.js"></script>
-    <script defer src="js/main.js"></script>
+    <script defer src="js/main.js?v=svg-ui-1"></script>
 </head>
 
 <body data-title="Main">
@@ -18,7 +18,7 @@
         <div class="wrap head"><a class="brand" href="index.html"><img data-logo alt=""><b data-name></b></a>
             <nav id="main-navigation"><a data-link="about">About</a>
                 <div class="service-menu"><button type="button" class="service-trigger" aria-expanded="false"
-                        aria-controls="service-options">Services <i aria-hidden="true"></i></button>
+                        aria-controls="service-options">Services <svg class="ui-icon ui-icon--chevron-down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#chevron-down"></use></svg></button>
                     <div id="service-options" class="service-options">
                         <div><a href="google-ads.html"><img class="nav-object" src="icons/art1.avif" alt=""
                                     aria-hidden="true" decoding="async"><span><b>Google Ads</b><small>Search &amp;
@@ -35,7 +35,7 @@
                         alt=""><img src="icons/move2.webp" loading="lazy" decoding="async" alt=""></div>
             </nav><a class="pill orange headcta" data-link="contact"><span class="projectdot"></span> Brief
                 us</a><button class="menu" aria-expanded="false" aria-label="Open navigation"
-                aria-controls="main-navigation"><i></i><i></i></button>
+                aria-controls="main-navigation"><svg class="ui-icon ui-icon--menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#menu"></use></svg><svg class="ui-icon ui-icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#close"></use></svg></button>
         </div>
     </header>
     <div class="scroll-ornaments" aria-hidden="true"><img class="edge-mark left-edge" src="icons/move1.webp" alt=""
@@ -70,9 +70,9 @@
                         class="frame" decoding="async" style="aspect-ratio:auto 508/508" fetchpriority="low"
                         data-frame-src="img/h5.avif"></div><span>Experience campaigns<br>that move with culture.</span>
             </a><button type="button" class="film-control" aria-label="Pause hero slideshow"
-                aria-pressed="false">Ⅱ</button>
+                aria-pressed="false"><svg class="ui-icon ui-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#pause"></use></svg><svg class="ui-icon ui-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#play"></use></svg></button>
             <div class="partners"><b><i class="glyph gsearch" aria-hidden="true"></i> Google Ads</b><b><i
-                        class="glyph gmeta" aria-hidden="true">∞</i> Meta</b><b><i class="channel-youtube"
+                        class="glyph gmeta" aria-hidden="true"><svg class="ui-icon ui-icon--infinity" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#infinity"></use></svg></i> Meta</b><b><i class="channel-youtube"
                         aria-hidden="true"></i> YouTube</b><b><i class="channel-instagram" aria-hidden="true"></i>
                     Instagram</b><b><i class="glyph ganalytics" aria-hidden="true"><u></u><u></u><u></u></i>
                     Analytics</b><b><i class="channel-shopping" aria-hidden="true"></i> Shopping</b></div>
@@ -80,7 +80,7 @@
         <section class="night stage" id="about">
             <h2>We create fresh new<br>campaigns for you</h2>
             <aside>Discover how search strategy, social creative and measurement work together around your offer.<a
-                    href="#services">Explore services ↗</a></aside>
+                    href="#services">Explore services <svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></a></aside>
             <div class="nightline" aria-hidden="true">
                 <div><span><img src="icons/object2.webp" alt="" class="prop " aria-hidden="true" decoding="async"
                             loading="lazy">Shopping campaigns</span><span><img src="icons/object3.webp" alt=""
@@ -170,9 +170,7 @@
                         class="crew-object" src="icons/edition3.webp" alt="" aria-hidden="true" decoding="async"
                         loading="lazy"></div>
                 <div class="slide" aria-live="polite"></div>
-                <div class="controls"><button data-step="-1" aria-label="Previous discipline"><i
-                            aria-hidden="true"></i></button><button data-step="1" aria-label="Next discipline"><i
-                            aria-hidden="true"></i></button></div>
+                <div class="controls"><button data-step="-1" aria-label="Previous discipline"><svg class="ui-icon ui-icon--arrow-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-left"></use></svg></button><button data-step="1" aria-label="Next discipline"><svg class="ui-icon ui-icon--arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-right"></use></svg></button></div>
             </div>
         </section>
         <section class="collage stage"><img class="prop feature-sculpture" src="icons/art5.webp" alt=""
@@ -233,36 +231,42 @@
             <div class="impact-tiles"><a href="google-ads.html"><img class="benefit-mark" src="icons/move3.webp" alt=""
                         aria-hidden="true" decoding="async" loading="lazy"><span>
                         <h3>Clear intent</h3><small>A search plan built around real buying decisions.</small>
-                    </span><em>↗</em></a><a href="meta-ads.html"><img class="benefit-mark" src="icons/move4.webp" alt=""
+                    </span><em><svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></em></a><a href="meta-ads.html"><img class="benefit-mark" src="icons/move4.webp" alt=""
                         aria-hidden="true" decoding="async" loading="lazy"><span>
                         <h3>Sharper creative</h3><small>Placement-specific stories for scroll and sound.</small>
-                    </span><em>↗</em></a><a href="measurement.html"><img class="benefit-mark" src="icons/move5.webp"
+                    </span><em><svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></em></a><a href="measurement.html"><img class="benefit-mark" src="icons/move5.webp"
                         alt="" aria-hidden="true" decoding="async" loading="lazy"><span>
                         <h3>Useful signals</h3><small>A clear view of the actions that matter.</small>
-                    </span><em>↗</em></a></div>
+                    </span><em><svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></em></a></div>
         </section>
-        <section class="channel-story">
+        <section class="channel-story" id="growth" aria-labelledby="growth-heading">
             <div class="growth-title">
-                <h2>Where growth begins.</h2>
-                <p>Three ways to connect a brand with its next customer.</p><img class="orbit-piece growth-orbit"
-                    src="icons/object7.webp" alt="" aria-hidden="true" decoding="async" loading="lazy">
-            </div><a href="google-ads.html"><img loading="lazy" src="img/new1.avif" alt="" decoding="async"
-                    style="aspect-ratio:auto 310/310">
+                <h2 id="growth-heading"><span>Where growth</span> <span>begins.</span></h2>
+                <p>Three ways to connect a brand with its next customer.</p>
+                <div class="growth-icons" aria-hidden="true">
+                    <img class="orbit-piece growth-orbit" src="icons/object7.webp" alt="" decoding="async" loading="lazy">
+                    <img class="orbit-piece growth-orbit growth-orbit-search" src="icons/edition6.webp" alt="" decoding="async" loading="lazy">
+                </div>
+            </div><a href="google-ads.html"><img loading="lazy" src="img/growth-intent.avif"
+                    alt="Florist opening a sunlit shop with a colourful bouquet" decoding="async"
+                    width="1024" height="1536">
                 <div>
                     <h3>Capture intent</h3>
-                    <p>Meet buyers in search.</p><b>Google Ads ↗</b>
+                    <p>Meet buyers in search.</p><b>Google Ads<svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></b>
                 </div>
-            </a><a href="meta-ads.html"><img loading="lazy" src="img/new2.avif" alt="" decoding="async"
-                    style="aspect-ratio:auto 309/310">
+            </a><a href="meta-ads.html"><img loading="lazy" src="img/growth-demand.avif"
+                    alt="Photographer composing a bright sneaker campaign in a white studio" decoding="async"
+                    width="1024" height="1536">
                 <div>
                     <h3>Shape demand</h3>
-                    <p>Create for the feed.</p><b>Meta Ads ↗</b>
+                    <p>Create for the feed.</p><b>Meta Ads<svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></b>
                 </div>
-            </a><a href="measurement.html"><img loading="lazy" src="img/new3.avif" alt="" decoding="async"
-                    style="aspect-ratio:auto 309/310">
+            </a><a href="measurement.html"><img loading="lazy" src="img/growth-signal.avif"
+                    alt="Hands adjusting a blue and ivory signal instrument in daylight" decoding="async"
+                    width="1024" height="1536">
                 <div>
                     <h3>Read the signal</h3>
-                    <p>Track every enquiry.</p><b>Measurement ↗</b>
+                    <p>Track every enquiry.</p><b>Measurement<svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></b>
                 </div>
             </a>
         </section>
@@ -296,7 +300,7 @@
                         <p>Data &amp; attribution</p><a href="measurement.html">Explore analytics</a>
                     </div>
                 </article>
-                <aside><span aria-hidden="true">✳</span><a href="#contact">Work with us <i>↗</i></a></aside>
+                <aside><span aria-hidden="true"><svg class="ui-icon ui-icon--asterisk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#asterisk"></use></svg></span><a href="#contact">Work with us <i><svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></i></a></aside>
             </div>
         </section>
         <section class="red-gallery"><img class="orbit-piece orbit-left" src="icons/art3.avif" alt="" aria-hidden="true"
@@ -349,7 +353,7 @@
             <div class="review-pair" tabindex="0" role="region"
                 aria-label="Client perspectives. Focus to pause rotation.">
                 <article>
-                    <div class="review-paper"><b class="review-stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</b>
+                    <div class="review-paper"><b class="review-stars" aria-hidden="true"><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg></b>
                         <blockquote>“I want to see which searches bring people who are ready to buy. A weekly
                             search-term review gives me something concrete to act on.”</blockquote>
                         <div class="review-source"><i class="avatar-r" aria-hidden="true"></i><span><strong>Retail
@@ -357,7 +361,7 @@
                     </div>
                 </article>
                 <article>
-                    <div class="review-paper"><b class="review-stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</b>
+                    <div class="review-paper"><b class="review-stars" aria-hidden="true"><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg></b>
                         <blockquote>“Seeing the same product in a Reel, a Story and a feed ad makes it much easier to
                             choose the next creative test.”</blockquote>
                         <div class="review-source"><i class="avatar-b" aria-hidden="true"></i><span><strong>Brand
@@ -365,7 +369,7 @@
                     </div>
                 </article>
                 <article>
-                    <div class="review-paper"><b class="review-stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</b>
+                    <div class="review-paper"><b class="review-stars" aria-hidden="true"><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg></b>
                         <blockquote>“I want to understand which enquiries become useful conversations. Seeing the path
                             from click to qualified lead gives our team a clearer reporting question.”</blockquote>
                         <div class="review-source"><i>G</i><span><strong>Growth lead</strong><small>Illustrative
@@ -373,7 +377,7 @@
                     </div>
                 </article>
                 <article>
-                    <div class="review-paper"><b class="review-stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</b>
+                    <div class="review-paper"><b class="review-stars" aria-hidden="true"><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg><svg class="ui-icon ui-icon--sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#sparkle"></use></svg></b>
                         <blockquote>“Our product shots need to work in very different spaces. Testing the opening frame
                             lets us see which version deserves another round.”</blockquote>
                         <div class="review-source"><i>C</i><span><strong>Creative producer</strong><small>Illustrative
@@ -390,7 +394,7 @@
             <div>
                 <h2>From search<br>to enquiry.</h2>
                 <p>A question starts the journey. The search ad answers it. A landing page carries that promise through
-                    to one clear next step.</p><a class="pill" href="#contact">Plan your campaign ↗</a>
+                    to one clear next step.</p><a class="pill" href="#contact">Plan your campaign <svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></a>
             </div>
             <figure><img src="img/response-studio.avif" loading="lazy"
                     alt="Creative director arranging colourful translucent shapes in a sunlit studio" decoding="async"
