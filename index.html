@@ -10,8 +10,8 @@
     <link rel="stylesheet" href="css/style.css?v=content-reveal-1">
     <link rel="stylesheet" href="css/editorial.css?v=mobile-collage-1">
     <link rel="stylesheet" href="css/responsive.css?v=mobile-headings-1">
-    <script defer src="config/config.js"></script>
-    <script defer src="js/main.js?v=content-reveal-1"></script>
+    <script defer src="config/config.js?v=contact-config-1"></script>
+    <script defer src="js/main.js?v=contact-config-1"></script>
 </head>
 
 <body data-title="Main">
@@ -57,7 +57,7 @@
             <div class="wordmarks"><span>SEARCH　　 META　　 CREATIVE　　 MEDIA</span><span>DESIGN　　　　　　 DATA</span></div>
             <h1 class="giant" aria-label="Signal shift"><svg viewbox="0 0 1000 200" preserveaspectratio="none"
                     aria-hidden="true"><text x="0" y="184" textlength="1000" lengthadjust="spacingAndGlyphs">SIGNAL
-                        SHIFT</text></svg></h1><a href="#services" class="portrait">
+                        SHIFT</text></svg></h1><a href="#services" class="portrait" data-link="services">
                 <div class="film"><img src="img/h1.avif" alt="Creative holding a multicolour search sculpture"
                         class="frame current" decoding="async" style="aspect-ratio:auto 508/508"
                         fetchpriority="high"><img alt="Camera operator on a red video set" class="frame"
@@ -80,7 +80,7 @@
         <section class="night stage" id="about">
             <h2>We create fresh new<br>campaigns for you</h2>
             <aside>Discover how search strategy, social creative and measurement work together around your offer.<a
-                    href="#services">Explore services <svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></a></aside>
+                    href="#services" data-link="services">Explore services <svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></a></aside>
             <div class="nightline" aria-hidden="true">
                 <div><span><img src="icons/object2.webp" alt="" class="prop " aria-hidden="true" decoding="async"
                             loading="lazy">Shopping campaigns</span><span><img src="icons/object3.webp" alt=""
@@ -118,7 +118,7 @@
                     src="icons/object7.webp" alt="" class="prop nightprop n7" aria-hidden="true" decoding="async"
                     loading="lazy"><img src="icons/object8.webp" alt="" class="prop nightprop n8" aria-hidden="true"
                     decoding="async" loading="lazy"></div>
-            <div class="filters"><a href="#services">Campaign studio</a><a href="google-ads.html">Search</a><a
+            <div class="filters"><a href="#services" data-link="services">Campaign studio</a><a href="google-ads.html">Search</a><a
                     href="meta-ads.html">Social</a><a href="measurement.html">Measurement</a></div>
         </section>
         <section id="services" class="directory stage">
@@ -300,7 +300,7 @@
                         <p>Data &amp; attribution</p><a href="measurement.html">Explore analytics</a>
                     </div>
                 </article>
-                <aside><span aria-hidden="true"><svg class="ui-icon ui-icon--asterisk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#asterisk"></use></svg></span><a href="#contact">Work with us <i><svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></i></a></aside>
+                <aside><span aria-hidden="true"><svg class="ui-icon ui-icon--asterisk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#asterisk"></use></svg></span><a href="#contact" data-link="contact">Work with us <i><svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></i></a></aside>
             </div>
         </section>
         <section class="red-gallery"><img class="orbit-piece orbit-left" src="icons/art3.avif" alt="" aria-hidden="true"
@@ -329,19 +329,19 @@
                         loading="lazy"><small>Search launch</small>
                     <h3>$850</h3>
                     <p>Search intent map, campaign setup and launch review.</p><a class="pill" href="#contact"
-                        data-choice="Google Ads">Discuss this plan</a>
+                        data-choice="0" data-link="contact">Discuss this plan</a>
                 </article>
                 <article><img class="plan-object plan-object--social" src="icons/art6.webp" alt="" aria-hidden="true" decoding="async"
                         loading="lazy"><small>Social studio</small>
                     <h3>$1,250</h3>
                     <p>Creative concepts, placement variations and a testing plan.</p><a class="pill" href="#contact"
-                        data-choice="Meta Ads">Discuss this plan</a>
+                        data-choice="1" data-link="contact">Discuss this plan</a>
                 </article>
                 <article><img class="plan-object" src="icons/art9.avif" alt="" aria-hidden="true" decoding="async"
                         loading="lazy"><small>Signal audit</small>
                     <h3>$650</h3>
                     <p>Event inventory, conversion review and reporting recommendations.</p><a class="pill"
-                        href="#contact" data-choice="Measurement">Discuss this plan</a>
+                        href="#contact" data-choice="2" data-link="contact">Discuss this plan</a>
                 </article>
             </div>
         </section>
@@ -394,7 +394,7 @@
             <div>
                 <h2>From search <br>to enquiry.</h2>
                 <p>A question starts the journey. The search ad answers it. A landing page carries that promise through
-                    to one clear next step.</p><a class="pill" href="#contact">Plan your campaign <svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></a>
+                    to one clear next step.</p><a class="pill" href="#contact" data-link="contact">Plan your campaign <svg class="ui-icon ui-icon--arrow-up-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons/ui.svg#arrow-up-right"></use></svg></a>
             </div>
             <figure><img src="img/response-studio.avif" loading="lazy"
                     alt="Creative director arranging colourful translucent shapes in a sunlit studio" decoding="async"

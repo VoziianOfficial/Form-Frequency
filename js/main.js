@@ -1,17 +1,21 @@
-const config = window.agency;
+const config = window.agency || {};
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 function fill(selector, value) {
   all(selector).forEach(node => { node.textContent = value; });
 }
-document.title = (document.body.dataset.title === 'Main' ? '' : document.body.dataset.title + ' · ') + config.tabTitle;
-one('link[rel="icon"]').href = config.favicon;
-all('[data-logo]').forEach(img => { img.src = config.logo; });
-for (const key of ['name','footer','address','disclaimer']) fill('[data-' + key + ']',config[key]);
-fill('[data-collab-title]',config.collabTitle);
-fill('[data-collab-text]',config.collabText);
-all('[data-mail]').forEach(link => { link.href = 'mailto:' + config.email; link.textContent = config.email; });
-all('[data-link]').forEach(link => { link.href = config.links[link.dataset.link]; });
+const siteTitle = typeof config.tabTitle === 'string' ? config.tabTitle : config.name;
+if (typeof siteTitle === 'string') document.title = (document.body.dataset.title === 'Main' ? '' : document.body.dataset.title + ' · ') + siteTitle;
+if (typeof config.favicon === 'string') all('link[rel="icon"]').forEach(link => { link.href = config.favicon; });
+if (typeof config.logo === 'string') all('[data-logo]').forEach(img => { img.src = config.logo; });
+for (const key of ['name','footer','address','disclaimer']) if (typeof config[key] === 'string') fill('[data-' + key + ']',config[key]);
+if (typeof config.collabTitle === 'string') fill('[data-collab-title]',config.collabTitle);
+if (typeof config.collabText === 'string') fill('[data-collab-text]',config.collabText);
+if (typeof config.email === 'string') all('[data-mail]').forEach(link => { link.href = 'mailto:' + config.email.trim(); link.textContent = config.email.trim(); });
+all('[data-link]').forEach(link => {
+  const href = config.links?.[link.dataset.link];
+  if (typeof href === 'string' && href.trim()) link.href = href;
+});
 const head = one('.head');
 const menu = one('.menu');
 const navigation = one('#main-navigation');
@@ -145,27 +149,47 @@ if (one(".staff")) {
     show(0);
   }
   carousel(one('.slider'),disciplines);
-  const form = one('form');
-  form.message.maxLength = config.form.maxLength;
-  form.action = config.form.endpoint;
-  form.service.replaceChildren(...config.form.services.map(label => new Option(label,label)));
-  all('[data-choice]').forEach(link => link.onclick = () => {form.service.value = link.dataset.choice;});
-  form.onsubmit = async event => {
-    event.preventDefault();
-    const button = form.querySelector('button');
-    if(button.disabled) return;
-    button.disabled = true;
-    const status = form.querySelector('output');
-    status.textContent = 'Sending…';
-    try {
-      const response = await fetch(form.action,{method:'POST',body:new FormData(form)});
-      if(!response.ok || (await response.json()).ok !== true) throw Error();
-      status.textContent = config.form.success;
-      form.reset();
-    } catch {status.textContent = 'Your enquiry could not be sent. Please try again later.';}
-    finally {button.disabled = false;}
-  };
 }
+function initializeContactForm(form) {
+  const settings = config.form || {};
+  const message = form.elements.namedItem('message');
+  const service = form.elements.namedItem('service');
+  const button = form.querySelector('button[type="submit"],button:not([type])');
+  const status = form.querySelector('output');
+  if (!message || !service || !button || !status) return;
+  const limit = settings.maxLength;
+  if (Number.isInteger(limit) && limit > 0 && limit <= 50000) message.maxLength = limit;
+  if (typeof settings.endpoint === 'string' && settings.endpoint.trim()) form.action = settings.endpoint;
+  if (Array.isArray(settings.services) && settings.services.length && settings.services.every(label => typeof label === 'string' && label.trim())) {
+    service.replaceChildren(...settings.services.map(label => new Option(label.trim(),label.trim())));
+  }
+  all('[data-choice]').forEach(link => link.addEventListener('click',() => {
+    const choice = link.dataset.choice;
+    const option = /^\d+$/.test(choice) ? service.options[Number(choice)] : [...service.options].find(item => item.value === choice);
+    service.value = (option || service.options[0])?.value || '';
+  }));
+  form.addEventListener('submit',async event => {
+    event.preventDefault();
+    if (button.disabled || !form.reportValidity()) return;
+    button.disabled = true;
+    form.setAttribute('aria-busy','true');
+    status.textContent = settings.sending || 'Sending…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(),30000);
+    try {
+      const response = await fetch(form.action,{method:'POST',body:new FormData(form),signal:controller.signal,headers:{'Accept':'application/json'},cache:'no-store'});
+      if(!response.ok || (await response.json()).ok !== true) throw Error();
+      status.textContent = settings.success || 'Thank you! Your enquiry has been submitted.';
+      form.reset();
+    } catch {status.textContent = settings.error || 'Your enquiry could not be sent. Please try again later.';}
+    finally {
+      clearTimeout(timeout);
+      button.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
+  });
+}
+all('form').forEach(initializeContactForm);
 all('[data-demo]').forEach(button => button.onclick = () => {
   all('[data-demo]').forEach(item => item.setAttribute('aria-pressed',String(item === button)));
   const card = one('.demo article');

@@ -18,6 +18,8 @@ window.agency = {
   "form": {
     "endpoint": "contact.php",
     "maxLength": 4000,
+    "sending": "Sending…",
+    "error": "Your enquiry could not be sent. Please try again later or email us directly.",
     "success": "Thank you! We have successfully received your request. Our team will review your information and get back to you shortly.",
     "services": [
       "Google Ads",
