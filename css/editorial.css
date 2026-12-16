@@ -103,3 +103,112 @@ body.menu-open .headcta{visibility:hidden}
 }
 @media(max-width:500px){.team-lineup .sectionlead h2{font-size:clamp(21px,5.7vw,29px)}.team-lineup .section-object{flex-shrink:1;min-width:0}}
 @media(prefers-reduced-motion:reduce){.menu-art img{animation:none}}
+
+/* A compact, aligned composition for the campaign studio. */
+#about.night{
+  display:grid;
+  grid-template-columns:1fr 1.2fr 1fr;
+  grid-template-areas:"heading heading intro" "caption photo slogan" "filters filters filters";
+  align-items:center;
+  gap:clamp(20px,2cqw,28px);
+  height:auto;
+  min-height:0;
+  padding:clamp(24px,2.8cqw,40px);
+  border-radius:clamp(22px,2.5cqw,36px);
+}
+.night>h2,.night>h3,.night>aside,.night>.nightphoto,.night>.release,.night>.filters{
+  position:relative;
+  inset:auto;
+  width:auto;
+  min-width:0;
+}
+.night>h2{
+  grid-area:heading;
+  font-size:clamp(34px,4.8cqw,70px);
+  line-height:1.06;
+  white-space:normal;
+}
+.night>aside{
+  grid-area:intro;
+  justify-self:end;
+  max-width:30ch;
+  font-size:clamp(13px,1.15cqw,16px);
+  line-height:1.45;
+}
+.night>aside a{margin-top:14px;font-size:.88em;text-underline-offset:4px}
+.night>.nightphoto{
+  grid-area:photo;
+  display:block;
+  width:100%;
+  max-width:400px;
+  justify-self:center;
+  height:auto;
+  aspect-ratio:1.5;
+  border-radius:clamp(16px,1.8cqw,26px);
+}
+.night>.release{
+  grid-area:caption;
+  align-self:end;
+  justify-self:end;
+  margin-bottom:8px;
+  font-size:clamp(16px,1.7cqw,25px);
+  line-height:1.12;
+  z-index:1;
+}
+#about>.release{white-space:nowrap}
+.night>h3{
+  grid-area:slogan;
+  align-self:end;
+  font-size:clamp(32px,4.2cqw,62px);
+  line-height:1.08;
+}
+.night>.filters{
+  grid-area:filters;
+  max-width:none;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-top:16px;
+  border-top:1px solid #ffffff24;
+}
+.night .filters a{padding:8px 14px;font-size:12px;line-height:1.2;box-shadow:none}
+.night .nightline{top:48%;opacity:.22;pointer-events:none}
+.night .nightline span{font-size:clamp(22px,2.2cqw,32px)}
+.night .nightprops img.prop{width:7%;height:18%;max-width:96px;max-height:96px}
+.night .nightprops .n5{left:10%;top:43%}
+.night .nightprops .n6{right:12%;top:39%}
+.night .nightprops .n7,.night .nightprops .n8{display:none}
+
+@media(max-width:760px){
+  #about.night{
+    grid-template-columns:1.2fr 1fr;
+    grid-template-areas:"heading intro" "photo slogan" "filters filters";
+    gap:22px;
+    padding:24px;
+  }
+  .night>h2{font-size:5.7cqw}
+  .night>aside{font-size:12px;max-width:25ch}
+  .night>.nightphoto{aspect-ratio:1.4}
+  .night>h3{align-self:center;font-size:6cqw}
+  .night>.release{display:none}
+  .night .nightprops .n5{display:none}
+  .night .nightprops .n6{width:8%;height:13%;top:auto;bottom:22%;right:7%}
+  .night .nightline{top:53%}
+}
+@media(max-width:480px){
+  #about.night{
+    grid-template-columns:1.1fr 1fr;
+    grid-template-areas:"heading heading" "intro intro" "photo slogan" "filters filters";
+    gap:16px;
+    padding:22px 18px;
+  }
+  .night>h2{font-size:8cqw;line-height:1.08}
+  .night>aside{justify-self:start;max-width:36ch;text-align:left;font-size:12px;line-height:1.4}
+  .night>aside a{margin-top:9px}
+  .night>h3{font-size:6.7cqw}
+  .night>.nightphoto{aspect-ratio:1.15}
+  .nightphoto em{font-size:9px;padding:8px 12px}
+  .night .nightprops .n6{display:none}
+  .night .nightline{top:60%;opacity:.14}
+  .night>.filters{gap:6px;padding-top:14px}
+  .night .filters a{font-size:10px;padding:8px 10px}
+}

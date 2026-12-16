@@ -3,8 +3,8 @@ window.agency = {
   "tabTitle": "Form Frequency",
   "email": "studio@formfrequency.example",
   "address": "",
-  "logo": "img/mark.svg",
-  "favicon": "img/favicon.svg",
+  "logo": "img/mark.svg?v=3",
+  "favicon": "img/favicon.svg?v=3",
   "footer": "Independent performance marketing studio",
   "disclaimer": "An independent agency. Google and Meta are trademarks of their respective owners. Campaign outcomes depend on budget, audience and market conditions.",
   "links": {
