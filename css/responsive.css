@@ -295,6 +295,6 @@ main > section > *,
     white-space: nowrap;
     text-align: center;
   }
-  #growth-heading span { display: inline; white-space: inherit; }
+  #growth-heading > span:not(.inkword) { display: inline; white-space: inherit; }
   #enquiry h2 br { display: none; }
 }

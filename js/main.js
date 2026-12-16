@@ -108,14 +108,6 @@ cookie.querySelector('button').onclick = () => {
   try {localStorage.setItem('studio-policy','yes');} catch {}
 };
 const hero = one('.hero');
-if(hero) {
-  let pending = false;
-  window.addEventListener('scroll',() => {
-    if(pending || reduced.matches || scrollY > hero.offsetHeight + 100) return;
-    pending = true;
-    requestAnimationFrame(() => {hero.style.setProperty('--shift',Math.min(scrollY*.09,24)+'px');pending=false;});
-  },{passive:true});
-}
 if (one('.comparison')) {
   const comparison = one('.comparison');
   comparison.querySelector('input').oninput = event => comparison.style.setProperty('--position',event.target.value + '%');
@@ -325,14 +317,19 @@ function styleWords(node) {
     child.replaceWith(fragment);
   }
 }
-const wordObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    styleWords(entry.target);
-    wordObserver.unobserve(entry.target);
-  }
-}, {rootMargin:'320px'});
-all('main h2,main h3,main p,footer p,main summary').forEach(node => wordObserver.observe(node));
+// Finish text decoration before measuring reveals, without changing the DOM on scroll.
+all('main h2,main h3,main p,footer p,main summary').forEach(styleWords);
+all('main h2:not(.sr),main .night > h3,.policyhero h1').forEach(heading => {
+  // Keep authored line breaks and emphasis while preparing each word before scrolling.
+  [heading,...heading.querySelectorAll('*:not(.inkword)')].forEach(styleWords);
+  const words = [...heading.querySelectorAll('.inkword')];
+  heading.classList.add('title-motion');
+  heading.style.setProperty('--title-step',Math.min(65,260 / Math.max(1,words.length - 1)) + 'ms');
+  words.forEach((word,index) => {
+    word.classList.add('title-word');
+    word.style.setProperty('--word-index',index);
+  });
+});
 const motionObserver = new IntersectionObserver(entries => {
   for (const entry of entries) entry.target.classList.toggle('motion-dormant',!entry.isIntersecting);
 }, {rootMargin:'160px'});
@@ -362,24 +359,33 @@ let railDistance = 0;
 let scrollRange = 1;
 let outcomeCentre = 0;
 let viewportHeight = 0;
+let waveWidth = 0;
+let lastScrollTime = 0;
 
-function drawScrollMotion() {
+function drawScrollMotion(time) {
   scrollFrame = 0;
   const target = scrollY;
-  smoothY += (target - smoothY) * .19;
+  const elapsed = lastScrollTime ? Math.min(time - lastScrollTime,48) : 1000 / 60;
+  smoothY = reduced.matches ? target : smoothY + (target - smoothY) * (1 - Math.exp(-elapsed / 80));
+  lastScrollTime = time;
   const depth = Math.min(1, Math.max(0, smoothY / scrollRange));
   const phase = smoothY / 205;
-  rails.style.setProperty('--wave-x', (reduced.matches ? 0 : (1 - Math.cos(phase)) * Math.min(innerWidth*.013,17)) + 'px');
-  rails.style.setProperty('--wave-turn', (reduced.matches ? 0 : Math.sin(phase)*13) + 'deg');
-  rails.style.setProperty('--rail-drop', (reduced.matches ? 0 : depth * railDistance) + 'px');
+  if(rails) {
+    rails.style.setProperty('--wave-x', (reduced.matches ? 0 : (1 - Math.cos(phase)) * waveWidth) + 'px');
+    rails.style.setProperty('--wave-turn', (reduced.matches ? 0 : Math.sin(phase)*13) + 'deg');
+    rails.style.setProperty('--rail-drop', (reduced.matches ? 0 : depth * railDistance) + 'px');
+  }
+  if(hero) hero.style.setProperty('--shift',(reduced.matches ? 0 : Math.min(Math.max(0,smoothY)*.09,24))+'px');
   if(outcome){
     const offset = (smoothY + viewportHeight/2 - outcomeCentre)*.12;
     outcome.style.setProperty('--scene-offset',(reduced.matches ? 0 : Math.max(-29,Math.min(29,offset)))+'px');
   }
   if(Math.abs(target-smoothY)>.15) scrollFrame=requestAnimationFrame(drawScrollMotion);
+  else lastScrollTime = 0;
 }
 function measureScrollMotion() {
   viewportHeight = document.documentElement.clientHeight;
+  waveWidth = Math.min(innerWidth*.013,17);
   scrollRange = Math.max(1,document.documentElement.scrollHeight - viewportHeight);
   railDistance = Math.max(0,viewportHeight - 160);
   if(outcome) {
@@ -479,7 +485,12 @@ if(gallery){
 }
 
 function initializeContentReveals() {
-  if (!('IntersectionObserver' in window) || typeof document.documentElement.animate !== 'function') return;
+  if (reduced.matches) {
+    all('.title-intro').forEach(node => node.classList.remove('title-intro'));
+    all('.giant').forEach(node => node.classList.add('headline-settled'));
+    return;
+  }
+  if (!('IntersectionObserver' in window) || typeof document.documentElement.animate !== 'function' || typeof document.documentElement.getAnimations !== 'function') return;
   const selectors = [
     'main > section:not(.hero) > h2',
     'main > section > .sectionlead',
@@ -498,60 +509,144 @@ function initializeContentReveals() {
     '.policybody article[id]', 'footer .foot-sign'
   ];
   const targets = all(selectors.join(','));
-  const seen = new WeakSet();
+  const targetSet = new Set(targets);
+  for (const heading of all('.title-motion:not(.title-intro)')) {
+    let owner = heading;
+    while (owner && !targetSet.has(owner)) owner = owner.parentElement;
+    if (!owner) {targets.push(heading);targetSet.add(heading);}
+  }
+  const pending = new Set();
   const running = new Map();
+  const playedHeadings = new WeakSet();
   const canTranslate = Boolean(window.CSS && CSS.supports('translate','0 1px'));
+  function trackAnimation(node,animation,onDone) {
+    running.set(node,animation);
+    let done = false;
+    animation.onfinish = animation.oncancel = () => {
+      if (done) return;
+      done = true;
+      if (running.get(node) === animation) running.delete(node);
+      onDone?.();
+    };
+  }
+  function revealHeadings(node,delay) {
+    const headings = node.matches('.title-motion') ? [node] : [...node.querySelectorAll('.title-motion:not(.title-intro)')];
+    let revealed = false;
+    for (const heading of headings) {
+      if (playedHeadings.has(heading)) continue;
+      playedHeadings.add(heading);
+      heading.style.setProperty('--title-delay',delay + 'ms');
+      heading.classList.add('title-revealing');
+      const animations = heading.getAnimations({subtree:true}).filter(animation => animation.animationName === 'title-unfold');
+      let remaining = animations.length;
+      if (!remaining) {heading.classList.remove('title-revealing');continue;}
+      revealed = true;
+      animations.forEach(animation => trackAnimation(animation.effect.target,animation,() => {
+        if (--remaining === 0) heading.classList.remove('title-revealing');
+      }));
+    }
+    return revealed;
+  }
+  function showImmediately(node) {
+    pending.delete(node);
+    observer.unobserve(node);
+    node.classList.remove('content-reveal-pending');
+    running.get(node)?.finish();
+  }
   function finishRunning() {
     for (const animation of running.values()) animation.finish();
     running.clear();
+  }
+  function showAll() {
+    observer.disconnect();
+    pending.forEach(node => node.classList.remove('content-reveal-pending'));
+    pending.clear();
+    finishRunning();
   }
   const observer = new IntersectionObserver(entries => {
     const groups = new Map();
     for (const entry of entries) {
       const node = entry.target;
-      if (!entry.isIntersecting || seen.has(node)) continue;
-      seen.add(node);
+      if (!pending.has(node)) continue;
+      if (!entry.isIntersecting) {
+        if (entry.boundingClientRect.bottom <= 0) showImmediately(node);
+        continue;
+      }
+      pending.delete(node);
       observer.unobserve(node);
-      if (reduced.matches || document.hidden || node.closest('[inert]') || node.contains(document.activeElement)) continue;
+      if (reduced.matches || document.hidden || node.closest('[inert]') || node.contains(document.activeElement)) {
+        showImmediately(node);
+        continue;
+      }
       const group = node.closest('main > section,footer') || node.parentElement;
       const order = groups.get(group) || 0;
       groups.set(group,order + 1);
       const heading = node.matches('h2,h3');
+      const delay = Math.min(order * 45,90);
       const frames = [{opacity:0},{opacity:1}];
-      if (heading && canTranslate && getComputedStyle(node).translate === 'none') {
-        frames[0].translate = '0 14px';
+      if (canTranslate && getComputedStyle(node).translate === 'none') {
+        frames[0].translate = heading ? '0 12px' : '0 8px';
         frames[1].translate = '0 0';
       }
       try {
-        const animation = node.animate(frames,{
-          duration:heading ? 680 : 540,
-          delay:Math.min(order * 65,195),
-          easing:'cubic-bezier(.16,1,.3,1)',
-          fill:'backwards'
-        });
-        running.set(node,animation);
-        animation.onfinish = animation.oncancel = () => running.delete(node);
-      } catch {
+        const titleRevealed = revealHeadings(node,delay);
+        if (!heading || !titleRevealed) {
+          trackAnimation(node,node.animate(frames,{
+            duration:heading ? 760 : 680,
+            delay,
+            easing:'cubic-bezier(.22,.61,.36,1)',
+            fill:'backwards'
+          }));
+        }
+      } catch {} finally {
+        // The animation now owns opacity, including its delay; no visible-to-hidden flash.
+        node.classList.remove('content-reveal-pending');
       }
     }
-  },{threshold:0,rootMargin:'0px 0px -24px 0px'});
-  function observePending() {
-    if (!reduced.matches) targets.forEach(node => {if (!seen.has(node)) observer.observe(node);});
-  }
+  },{threshold:0,rootMargin:'0px 0px 64px 0px'});
   function finishInteraction(event) {
-    for (const [node,animation] of running) {
-      if (node.contains(event.target)) animation.finish();
+    for (const node of pending) {
+      if (node.contains(event.target) || event.target.contains(node)) showImmediately(node);
     }
+    for (const [node,animation] of running) {
+      if (node.contains(event.target) || event.target.contains(node)) animation.finish();
+    }
+  }
+  function showHashTarget() {
+    if (!location.hash) return;
+    let target;
+    try {target = document.getElementById(decodeURIComponent(location.hash.slice(1)));} catch {}
+    if (target) finishInteraction({target});
   }
   document.addEventListener('focusin',finishInteraction);
   document.addEventListener('pointerdown',finishInteraction,true);
-  document.addEventListener('visibilitychange',() => {if (document.hidden) finishRunning();});
-  window.addEventListener('pageshow',event => {if (event.persisted) finishRunning();});
-  reduced.addEventListener('change',() => {
-    observer.disconnect();
-    finishRunning();
-    observePending();
+  document.addEventListener('beforematch',finishInteraction);
+  document.addEventListener('visibilitychange',() => {if (document.hidden) showAll();});
+  window.addEventListener('pageshow',event => {if (event.persisted) showAll();});
+  window.addEventListener('hashchange',showHashTarget);
+  reduced.addEventListener('change',() => {if (reduced.matches) showAll();});
+
+  // Content already on screen (including restored scroll positions) stays visible.
+  // Only prepare blocks below the viewport, before their first intersection.
+  const belowViewport = targets.filter(node => node.getBoundingClientRect().top >= innerHeight);
+  belowViewport.forEach(node => {
+    pending.add(node);
+    node.classList.add('content-reveal-pending');
+    observer.observe(node);
   });
-  observePending();
+  for (const heading of all('.title-intro')) {
+    const animations = heading.getAnimations({subtree:true}).filter(animation => animation.animationName === 'title-unfold');
+    let remaining = animations.length;
+    if (!remaining) heading.classList.remove('title-intro');
+    animations.forEach(animation => trackAnimation(animation.effect.target,animation,() => {
+      if (--remaining === 0) heading.classList.remove('title-intro');
+    }));
+  }
+  for (const node of all('.giant')) {
+    const animations = node.getAnimations().filter(animation => animation.animationName === 'headline-sweep');
+    if (!animations.length) node.classList.add('headline-settled');
+    animations.forEach(animation => trackAnimation(node,animation,() => node.classList.add('headline-settled')));
+  }
+  showHashTarget();
 }
 initializeContentReveals();
