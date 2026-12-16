@@ -90,8 +90,6 @@ main.wrap>section{margin-block:0}
 main.wrap>section+section,main.wrap>.policybody{margin-block-start:var(--section-gap)}
 main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:var(--section-gap)}
 @media(max-width:500px){.team-lineup .sectionlead h2{font-size:clamp(21px,5.7vw,29px)}.team-lineup .section-object{flex-shrink:1;min-width:0}}
-
-/* A compact, aligned composition for the campaign studio. */
 #about.night{
   display:grid;
   grid-template-columns:1fr 1.2fr 1fr;
@@ -199,8 +197,6 @@ main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:v
   .night>.filters{gap:6px;padding-top:14px}
   .night .filters a{font-size:10px;padding:8px 10px}
 }
-
-/* Studio palette: preserve the original layout, typography and 3D icons. */
 #studio.staff{
   background:#e8f0fe;
   color:#202124;
@@ -234,8 +230,6 @@ main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:v
 }
 #studio .controls button:hover{background:#d2e3fc;color:#174ea6}
 #studio .controls button:last-child:hover{background:#1a73e8;color:#fff}
-
-/* Shared compact service previews, with a clear strip for decorative objects. */
 #preview.demo{
   gap:clamp(20px,2.4vw,36px);
   padding:clamp(22px,2.2vw,32px);
@@ -290,8 +284,6 @@ main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:v
   #preview .demo-obj.middle{top:128px;right:28px;width:32px;height:32px;translate:none}
   #preview .switches button{min-height:36px;padding:7px 11px;font-size:14px}
 }
-
-/* A compact comparison with an aligned heading and smaller image captions. */
 .compare.compact-comparison{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
@@ -322,8 +314,6 @@ main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:v
 .compact-comparison .adline h3{font-size:clamp(18px,2.1vw,30px);line-height:1.1}
 .compact-comparison .divider:after{top:50%;transform:translateY(-50%)}
 .compact-comparison>small{grid-column:1 / -1;font-size:12px;color:#625d52}
-
-/* A shorter search story, with its marker above the introduction. */
 .offer-story{
   padding:clamp(20px,2vw,28px);
   gap:12px;
@@ -366,8 +356,6 @@ main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:v
   .offer-story h3{white-space:normal}
   .offer-story a p{margin:8px 0 12px}
 }
-
-/* Daylight photography and an iridescent sweep over the growth cards. */
 #growth .growth-title{padding-right:0}
 #growth-heading{font-size:clamp(34px,4.2vw,64px);line-height:1.02}
 #growth-heading span{display:block;white-space:nowrap}
@@ -438,8 +426,6 @@ main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:v
   #growth>a::after{animation:none}
   #growth a b svg{transition:none}
 }
-
-/* Responsive service recommendations with enough space for each text column. */
 .services.explore-edition{
   grid-template-columns:minmax(0,.8fr) minmax(0,2fr);
   gap:clamp(20px,2.4vw,36px);
@@ -500,8 +486,6 @@ main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:v
   .services.explore-edition strong{font-size:21px}
   .services.explore-edition a>b,.services.explore-edition a>b .ui-icon{width:20px;height:20px}
 }
-
-/* Vector controls and link icons share the same stroke and alignment. */
 .head .service-trigger .ui-icon{width:16px;height:16px;transition:transform .25s}
 .service-menu.expanded .service-trigger .ui-icon{transform:rotate(180deg)}
 .menu{padding:7px;place-items:center;color:#fff8e9}
@@ -525,8 +509,6 @@ main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:v
 .review-stars{display:flex;align-items:center;gap:4px;letter-spacing:normal}
 .review-stars .ui-icon{width:14px;height:14px}
 .gmeta .ui-icon{width:1em;height:1em;vertical-align:middle}
-
-/* A light, full-screen mobile menu with a fixed brand header. */
 .mobile-menu-links{display:contents}
 .mobile-menu-note,.mobile-menu-footer,.nav-icon,.nav-arrow{display:none}
 @media(max-width:1024px){
@@ -717,4 +699,11 @@ main.wrap>section:last-child,main.wrap>.policybody:last-child{margin-block-end:v
 }
 @media(prefers-reduced-motion:reduce){
   .head nav,.head.open nav,.head nav .mobile-menu-links>*,.head .menu .ui-icon,.head nav .service-options{transition:none!important}
+}
+@media(max-width:1024px),(hover:none) and (pointer:coarse){
+  .scroll-ornaments{display:none!important}
+  .collage.stage img.feature-sculpture{display:none}
+  .collage .phototape{opacity:1}
+  .collage .phototape b{animation-play-state:running}
+  .collage.motion-dormant .phototape b{animation-play-state:paused}
 }

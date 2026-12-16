@@ -454,7 +454,6 @@ if(gallery){
   selectCard(0);
 }
 
-// Reveal static content once, without touching interactive animation layers.
 function initializeContentReveals() {
   if (!('IntersectionObserver' in window) || typeof document.documentElement.animate !== 'function') return;
   const selectors = [
@@ -495,7 +494,6 @@ function initializeContentReveals() {
       groups.set(group,order + 1);
       const heading = node.matches('h2,h3');
       const frames = [{opacity:0},{opacity:1}];
-      // Only text headings move; containers fade so positioned children keep their geometry.
       if (heading && canTranslate && getComputedStyle(node).translate === 'none') {
         frames[0].translate = '0 14px';
         frames[1].translate = '0 0';
@@ -510,7 +508,6 @@ function initializeContentReveals() {
         running.set(node,animation);
         animation.onfinish = animation.oncancel = () => running.delete(node);
       } catch {
-        // Content stays visible when the browser cannot animate it.
       }
     }
   },{threshold:0,rootMargin:'0px 0px -24px 0px'});

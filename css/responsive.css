@@ -1,4 +1,3 @@
-/* Shared layout safeguards and responsive compositions. */
 main > section,
 main > section > *,
 .lineup > *,
@@ -37,11 +36,8 @@ main > section > *,
 .cookie { max-width: calc(100% - 24px); }
 .cookie span { min-width: 0; }
 .cookie button { flex: none; margin-left: 0; min-height: 36px; }
-/* Exclude the detached fragment in the transparent bottom edge of this asset. */
 .rates .plan-object--social { object-position: center bottom; clip-path: inset(0 0 10% 0); }
 .scroll-ornaments { display: none; }
-
-/* Edge ornaments use the real gutter outside the capped page width. */
 @media (min-width: 1561px) {
   .scroll-ornaments { display: block; }
   .scroll-ornaments .edge-mark {
@@ -254,4 +250,16 @@ main > section > *,
   .head nav .mobile-menu-links { max-width: 720px; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .head nav .mobile-menu-footer { max-width: 720px; }
   .head nav .mobile-menu-cta { font-size: 30px; }
+}
+@media (max-width: 640px) {
+  main.wrap {
+    width: calc(100% - 24px);
+    max-width: 1480px;
+    margin-inline: auto;
+  }
+  main.wrap > section {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
 }
