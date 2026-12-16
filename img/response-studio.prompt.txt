@@ -1,0 +1,11 @@
+Generated with the built-in image_gen tool.
+Website asset: img/response-studio.avif (1254 × 1254).
+
+Use case: photorealistic-natural.
+Asset type: a sharp, high-resolution square editorial photograph for a creative marketing studio website, replacing a generic portrait in a card captioned "The response".
+Scene: a bright contemporary art-direction studio with a warm off-white backdrop and an actual workbench, flooded with clean natural daylight.
+Subject: one creative woman in her early 30s with short dark curly hair and natural skin texture, wearing a simple ivory cotton shirt. She is leaning slightly forward behind a clear acrylic work surface, engaged in an unusual hands-on color experiment. She is carefully positioning a large translucent cobalt-blue acrylic rectangular frame among a vermilion-red disc, a warm-yellow folded sheet and a small emerald-green block. The tactile shapes cast real colored shadows across the work surface. Her face is clearly visible in the upper middle of the frame, with an alert, curious expression, looking at the blue frame she is adjusting. Natural human anatomy, believable hand grip and physical materials.
+Style: premium real commercial editorial photography with the optimistic, intelligent, playful use of primary colors associated with Google's creative campaigns, but an original composition with no Google marks, no letterforms and no branding.
+Composition: intimate waist-up environmental portrait, square 1:1, carefully composed and uncluttered; face, hand and blue object are the visual focal points and remain inside the central 70% so the photo survives responsive crops. Leave the bottom-left relatively quiet for an existing website caption.
+Photography: exceptional optical clarity and fine detail in the eyes, skin, cotton fabric and acrylic edges, 50mm lens, f/5.6, balanced neutral white balance, natural soft directional shadows, realistic color. Clean crisp photographic texture, no haze, no heavy grain, no plastic skin, no illustration or CGI aesthetic.
+Text: none. No caption, watermark, stock-photo office cliches, laptops, logos or borders. Generate a high-resolution square photograph, ideally 2048 by 2048.
