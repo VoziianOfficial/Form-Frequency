@@ -103,12 +103,6 @@ cookie.querySelector('button').onclick = () => {
   cookie.hidden = true;
   try {localStorage.setItem('studio-policy','yes');} catch {}
 };
-if('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if(entry.isIntersecting) {entry.target.classList.add('reveal');observer.unobserve(entry.target);}
-  }),{threshold:.07});
-  all('main > section:not(:first-child)').forEach(section => observer.observe(section));
-}
 const hero = one('.hero');
 if(hero) {
   let pending = false;
@@ -459,3 +453,84 @@ if(gallery){
   },{passive:true});
   selectCard(0);
 }
+
+// Reveal static content once, without touching interactive animation layers.
+function initializeContentReveals() {
+  if (!('IntersectionObserver' in window) || typeof document.documentElement.animate !== 'function') return;
+  const selectors = [
+    'main > section:not(.hero) > h2',
+    'main > section > .sectionlead',
+    'main > section > .spread',
+    '#about > aside', '#about > .release', '#about > h3', '#about > .filters', '#about > .nightphoto',
+    '.directory > .directorylist', '.directory > .plate', '.collage > .plate',
+    '.staff > div:first-child',
+    '#preview > div:not(.demo-atoms)',
+    '.channel-story > .growth-title', '.channel-story > a',
+    '.compare > .proof-intro',
+    '.impact > article > div', '.impact-tiles > a',
+    '.team-lineup .role-card', '.team-lineup .lineup > aside',
+    '.rates .plans > article', '.services.explore-edition > div > a',
+    '.intent-story > div', '.intent-story > figure',
+    '.collaboration > .brief-intro', '.collaboration > form',
+    '.policybody article[id]', 'footer .foot-sign'
+  ];
+  const targets = all(selectors.join(','));
+  const seen = new WeakSet();
+  const running = new Map();
+  const canTranslate = Boolean(window.CSS && CSS.supports('translate','0 1px'));
+  function finishRunning() {
+    for (const animation of running.values()) animation.finish();
+    running.clear();
+  }
+  const observer = new IntersectionObserver(entries => {
+    const groups = new Map();
+    for (const entry of entries) {
+      const node = entry.target;
+      if (!entry.isIntersecting || seen.has(node)) continue;
+      seen.add(node);
+      observer.unobserve(node);
+      if (reduced.matches || document.hidden || node.closest('[inert]') || node.contains(document.activeElement)) continue;
+      const group = node.closest('main > section,footer') || node.parentElement;
+      const order = groups.get(group) || 0;
+      groups.set(group,order + 1);
+      const heading = node.matches('h2,h3');
+      const frames = [{opacity:0},{opacity:1}];
+      // Only text headings move; containers fade so positioned children keep their geometry.
+      if (heading && canTranslate && getComputedStyle(node).translate === 'none') {
+        frames[0].translate = '0 14px';
+        frames[1].translate = '0 0';
+      }
+      try {
+        const animation = node.animate(frames,{
+          duration:heading ? 680 : 540,
+          delay:Math.min(order * 65,195),
+          easing:'cubic-bezier(.16,1,.3,1)',
+          fill:'backwards'
+        });
+        running.set(node,animation);
+        animation.onfinish = animation.oncancel = () => running.delete(node);
+      } catch {
+        // Content stays visible when the browser cannot animate it.
+      }
+    }
+  },{threshold:0,rootMargin:'0px 0px -24px 0px'});
+  function observePending() {
+    if (!reduced.matches) targets.forEach(node => {if (!seen.has(node)) observer.observe(node);});
+  }
+  function finishInteraction(event) {
+    for (const [node,animation] of running) {
+      if (node.contains(event.target)) animation.finish();
+    }
+  }
+  document.addEventListener('focusin',finishInteraction);
+  document.addEventListener('pointerdown',finishInteraction,true);
+  document.addEventListener('visibilitychange',() => {if (document.hidden) finishRunning();});
+  window.addEventListener('pageshow',event => {if (event.persisted) finishRunning();});
+  reduced.addEventListener('change',() => {
+    observer.disconnect();
+    finishRunning();
+    observePending();
+  });
+  observePending();
+}
+initializeContentReveals();
